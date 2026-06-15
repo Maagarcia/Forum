@@ -1,1 +1,24 @@
 @url = http://localhost:3000
+
+
+###
+GET {{url}}/usuarios
+
+
+###
+POST {{url}}/post
+Content-Type: application/json
+
+{
+    "email":"nao@gmail.com",
+    "senha":"priu"
+}
+###
+POST {{url}}/post
+Content-Type: application/json
+
+{
+    "email":"nao@gmail.com",
+    "senha":"priu",
+    "nome":"baba"
+}

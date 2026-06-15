@@ -1,6 +1,6 @@
 import { AppError } from '../../errors/AppError.js'
 
-class TarefaController {
+class UsuariosController {
     constructor(service) {
         this.service = service
     }
@@ -10,6 +10,11 @@ class TarefaController {
         const response = await this.service.listar()
         return res.send({ status: 'OK', data: response })
     }
+
+    async post(req,res){
+        const response = await this.service.post(req)
+        return res.send({ status: 'OK', data: response })
+    }
 }
 
-export default TarefaController
+export default UsuariosController

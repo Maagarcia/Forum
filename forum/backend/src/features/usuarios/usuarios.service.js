@@ -1,6 +1,8 @@
 import { AppError } from '../../errors/AppError.js'
+import { PostError } from './usuarios.errors.js'
 
-class TarefaService {
+
+class UsuariosService {
     constructor(repository) {
         this.repository = repository
     }
@@ -13,6 +15,16 @@ class TarefaService {
         }
         return response
     }
+
+    async post(req){
+        const { email, senha, nome } = req.body
+        console.log(email, senha, nome)
+        if(!email | !senha | !nome){
+            throw new PostError() 
+        }
+        const response = await this.repository.post(email,senha,nome)
+        return response
+    }
 }
 
-export default TarefaService
+export default UsuariosService
