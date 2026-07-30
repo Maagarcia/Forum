@@ -7,11 +7,19 @@ export default async function UsuarioRoutes(app) {
     const service = new UsuariosService(repository)
     const controller = new UsuariosController(service)
     
-    app.get('/usuarios', async (req, res) => {
+    app.get('/', async (req, res) => {
         return controller.listar(req, res)
     })
 
     app.post('/post', async (req,res)=>{
     return controller.post(req,res)
+    })
+
+    app.post('/login', async (req,res)=>{
+    return controller.login(req,res)
+    })
+
+    app.get('/me', async (req,res)=>{
+    return controller.me(req,res)
     })
 }

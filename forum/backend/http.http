@@ -22,3 +22,12 @@ Content-Type: application/json
     "senha":"priu",
     "nome":"baba"
 }
+###
+
+POST {{url}}/usuarios/login
+Content-Type: application/json
+
+{
+    "email":"leandroa@gmail.com",
+    "senha":"999"
+}
