@@ -28,7 +28,7 @@ INNER JOIN usuarios u ON u.id_usuario = t.id_usuario;
 
   async findByHash(hash){
   const response = await database.query(`
-  SELECT * FROM topicos WHERE hash = $1
+  select t.nome, t."data-criacao" ,t.descricao , t.id_topico , t.id_usuario , u.nome as usuario_nome, t.hash from topicos t inner join usuarios u on u.id_usuario = t.id_usuario where t.hash = $1
   `,[hash]);
   return response.rows[0]
   }

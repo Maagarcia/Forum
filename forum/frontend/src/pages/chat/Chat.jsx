@@ -1,10 +1,13 @@
 import React from "react";
-import styles from "./Topic.module.css";
+import styles from "./Chat.module.css";
 import axios from "axios";
+import HeaderChat from "../../components/Chat/headerChat/HeaderChat";
+import BodyChat from "../../components/Chat/bodyChat/BodyChat";
+import FormChat from "../../components/Chat/formChat/FormChat";
 
 import { useParams } from "react-router-dom";
 
-const Topic = () => {
+const Chat = () => {
   const { hash } = useParams();
 
   React.useEffect(() => {
@@ -27,8 +30,11 @@ const Topic = () => {
         </>
       ) : (
         <>
-          
-          <h1>{topicInfos.data.nome}</h1>
+          <HeaderChat
+          topicInfos={topicInfos}
+          />
+          <BodyChat/>
+          <FormChat/>
         </>
       )}
       <p>{hash}</p>
@@ -39,4 +45,4 @@ const Topic = () => {
   );
 };
 
-export default Topic;
+export default Chat;

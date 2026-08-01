@@ -1,0 +1,7 @@
+@url = http://localhost:3000/mensagens
+
+###
+GET {{url}}/
+
+###
+GET {{url}}/topico/39

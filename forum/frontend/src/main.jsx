@@ -6,7 +6,7 @@ import Cadastro from './pages/cadastro/Cadastro.jsx'
 import Dashboard from './pages/dashboard/Dashboard.jsx'
 
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-import Topic from './pages/topic/Topic.jsx'
+import Chat from './pages/chat/Chat.jsx'
 const routes = createBrowserRouter([
   {
     path:'/',
@@ -22,7 +22,7 @@ const routes = createBrowserRouter([
   },
   {
     path:'/dashboard/:hash',
-    element:<Topic/>
+    element:<Chat/>
   }
 
 ])

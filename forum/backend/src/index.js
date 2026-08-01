@@ -6,7 +6,7 @@ import TopicosRoures from './features/topicos/topicos.routes.js'
 import { AppError } from "./errors/AppError.js";
 import websocket from '@fastify/websocket'
 import WebsocketRoutes from "./features/ws/ws.routes.js";
-
+import MensagensRoutes from './features/mensagens/mensagens.routes.js'
 
 const app = fastify({
   logger: true,
@@ -43,6 +43,7 @@ app.setErrorHandler((error, request, reply) => {
 await app.register(websocket)
 
 app.register(WebsocketRoutes)
+app.register(MensagensRoutes,{prefix:'/mensagens'})
 app.register(UsuariosRoutes,{prefix: '/usuarios'});
 app.register(TopicosRoures, {prefix:'/topicos'})
 
