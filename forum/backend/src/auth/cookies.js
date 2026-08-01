@@ -1,8 +1,6 @@
 import { configDotenv } from "dotenv";
 configDotenv()
 const setAuthCookie = (res, token)=>{
-    console.log('teste');
-    
     const isProduction = process.env.NODE_ENV === "production";
     res.setCookie("session", token, {
     httpOnly: true, // Inacessível via JavaScript

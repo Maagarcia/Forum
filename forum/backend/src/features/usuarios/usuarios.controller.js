@@ -1,6 +1,9 @@
 import { AppError } from '../../errors/AppError.js'
 import setAuthCookie from '../../auth/cookies.js'
 import { createToken,verifyToken } from '../../auth/token.js'
+import { NotFound } from './usuarios.errors.js';
+
+const clients = new Map()
     const { JWT_SECRET } = process.env;
 
 //     const setAuthCookie = (res, token)=>{
@@ -50,6 +53,9 @@ class UsuariosController {
         const tokenDecripted = verifyToken(cookie, JWT_SECRET)
 
         const response = await this.service.findById(tokenDecripted)
+        if(!response){
+            throw new NotFound("usuario nao encontrado")
+        }
         
         return res.send({status: "OK", data: response})
     }

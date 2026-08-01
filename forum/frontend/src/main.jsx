@@ -6,6 +6,7 @@ import Cadastro from './pages/cadastro/Cadastro.jsx'
 import Dashboard from './pages/dashboard/Dashboard.jsx'
 
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import Topic from './pages/topic/Topic.jsx'
 const routes = createBrowserRouter([
   {
     path:'/',
@@ -18,7 +19,12 @@ const routes = createBrowserRouter([
   {
     path:'/dashboard',
     element:<Dashboard/>
+  },
+  {
+    path:'/dashboard/:hash',
+    element:<Topic/>
   }
+
 ])
 
 createRoot(document.getElementById('root')).render(

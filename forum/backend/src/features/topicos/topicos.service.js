@@ -1,8 +1,12 @@
+import { AppError } from '../../errors/AppError.js'
 import { NotFound } from './topicos.error.js'
 
+import { notificarTodos } from '../ws/ws.notificacoes.js'
+
 class Service {
-    constructor(repository) {
+    constructor(repository, usuarioRepository) {
         this.repository = repository
+        this.usuarioRepository = usuarioRepository
     }
 
     async listar() {
@@ -12,6 +16,33 @@ class Service {
             throw new NotFound()
         }
         return response
+    }
+
+    async create(req){
+        const verifyUser = await this.usuarioRepository.findById(req.id_usuario)
+        if(!verifyUser || verifyUser==""){
+            throw new NotFound("Usuario não encontrado")
+        }
+
+        const response = await this.repository.create(req);
+        if(!response){
+            throw new AppError("Erro em criar")
+        }
+
+        notificarTodos({
+            type:'novo-topico',
+            payload: response
+        })
+
+        return response;
+    }
+
+    async findByHash(hash){
+    const response = await this.repository.findByHash(hash);
+    if(!response || response==""){
+        throw new NotFound("Hash inválida")
+    }
+    return response;
     }
 }
 

@@ -1,13 +1,24 @@
 import Controller from './topicos.controller.js';
 import Repository from './topicos.repository.js';
 import Service from './topicos.service.js';
+import UsuariosRepository from '../usuarios/usuarios.repository.js';
 
 export default async function TopicosRoutes(app) {
+    const usuarioRepository = new UsuariosRepository()
+
     const repository = new Repository()
-    const service = new Service(repository)
+    const service = new Service(repository, usuarioRepository)
     const controller = new Controller(service)
     
-    app.get('/topicos', async (req, res) => {
+    app.get('/', async (req, res) => {
         return controller.listar(req, res)
+    })
+
+    app.post('/', async (req,res)=>{
+    return controller.create(req,res)
+    })
+
+    app.get('/hash/:hash', async (req,res)=>{
+    return controller.findByHash(req,res)
     })
 }

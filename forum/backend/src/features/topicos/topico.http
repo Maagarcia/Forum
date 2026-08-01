@@ -1,0 +1,17 @@
+@url = http://localhost:3000/topicos
+
+###
+GET {{url}}/
+
+###
+POST {{url}}
+Content-Type: application/json
+
+{
+    "nome":"teste websocket",
+    "descricao":"teste de websocket",
+    "id_usuario":1
+}
+
+###
+GET {{url}}/hash/085affda73

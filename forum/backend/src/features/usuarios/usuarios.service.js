@@ -28,12 +28,13 @@ class UsuariosService {
 
     async login(req){
         const { email, senha } = req.body
-        // console.log(email,senha)
+        console.log(email,senha)
         if(!email || !senha){
             throw new PostError()
         }
         const response =  await this.repository.findByEmail(email)
-        console.log(response[0].senha)
+        console.log(response)
+        // console.log(response[0].senha)
         if(!response || response.length == 0){
             throw new NotFound("Email não vinculado")
         }

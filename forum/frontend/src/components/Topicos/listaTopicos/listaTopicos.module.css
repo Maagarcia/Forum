@@ -1,0 +1,6 @@
+.container{
+    /* border: 1px solid black; */
+    padding: 2px;
+    max-height: 500px;
+    overflow-y: auto;
+}

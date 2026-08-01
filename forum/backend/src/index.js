@@ -2,7 +2,10 @@ import fastify from "fastify";
 import cors from "@fastify/cors";
 import cookie from "@fastify/cookie";
 import UsuariosRoutes from "./features/usuarios/usuarios.routes.js";
+import TopicosRoures from './features/topicos/topicos.routes.js'
 import { AppError } from "./errors/AppError.js";
+import websocket from '@fastify/websocket'
+import WebsocketRoutes from "./features/ws/ws.routes.js";
 
 
 const app = fastify({
@@ -37,7 +40,11 @@ app.setErrorHandler((error, request, reply) => {
   });
 });
 
+await app.register(websocket)
+
+app.register(WebsocketRoutes)
 app.register(UsuariosRoutes,{prefix: '/usuarios'});
+app.register(TopicosRoures, {prefix:'/topicos'})
 
 app.register(cookie);
 
