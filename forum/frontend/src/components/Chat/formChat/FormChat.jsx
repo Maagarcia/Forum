@@ -1,10 +1,10 @@
 import React from 'react'
 import styles from './FormChat.module.css'
-const FormChat = () => {
+const FormChat = ({submitMessage}) => {
   return (
     <div>
       <input type="text" placeholder='O chat ficará aqui'/>
-      <button>enviar</button>
+      <button onClick={submitMessage}>enviar</button>
     </div>
   )
 }

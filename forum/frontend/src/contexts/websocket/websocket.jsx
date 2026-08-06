@@ -8,7 +8,7 @@ export const WebSocketContext = createContext();
 export const WebSocketProvider = ({ children }) => {
   const { userInfos, setUserInfos } = useContext(AuthContext);
 
-  const [topicos, setTopicos] = React.useState(["oi"]);
+  const [topicos, setTopicos] = React.useState([]);
 
   const [mensagens, setMensagens] = React.useState([]);
 

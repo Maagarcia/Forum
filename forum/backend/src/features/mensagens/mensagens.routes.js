@@ -1,10 +1,13 @@
 import MensagensController from './mensagens.controller.js';
 import MensagensRepository from './mensagens.repository.js';
 import MensagensService from './mensagens.service.js';
+import UsuariosRepository from '../usuarios/usuarios.repository.js';
 
 export default async function MensagensRoutes(app) {
+    const usuariosRepository =  new UsuariosRepository()
+
     const repository = new MensagensRepository()
-    const service = new MensagensService(repository)
+    const service = new MensagensService(repository, usuariosRepository)
     const controller = new MensagensController(service)
     
     app.get('/', async (req, res) => {
@@ -13,5 +16,9 @@ export default async function MensagensRoutes(app) {
 
     app.get('/topico/:id_topico', async (req,res)=>{
     return controller.findByTopicId(req,res)
+    })
+
+    app.post('/mensagem/:id_topico', async (req,res)=>{
+    return controller.create(req,res)
     })
 }

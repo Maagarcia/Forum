@@ -13,6 +13,12 @@ class MensagensController {
     const response = await this.service.findByTopicId(req);
     return response;
     }
+
+    async create(req, res){
+        
+        const response = await this.service.create(req);
+    return response;
+    }
 }
 
 export default MensagensController

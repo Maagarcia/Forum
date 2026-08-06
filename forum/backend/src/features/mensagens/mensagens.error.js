@@ -11,4 +11,10 @@ export class RequiredField extends AppError{
     }
 }
 
+export class ResponseError extends AppError{
+    constructor(message="Erro ao retornar uma Response"){
+        super(message,402)
+    }
+}
+
 //tenha a liberdade de escrever novos erros para esta aplicação, ex: Erro de validação, erro pra submitar, etc

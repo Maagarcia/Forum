@@ -1,7 +1,7 @@
-import { NotFound, RequiredField } from "./mensagens.error.js";
+import { NotFound, RequiredField, ResponseError } from "./mensagens.error.js";
 
 class MensagensService {
-  constructor(repository) {
+  constructor(repository, usuarioRepository) {
     this.repository = repository;
   }
 
@@ -21,6 +21,39 @@ class MensagensService {
     }
     const response = await this.repository.findByTopicId(id_topico);
     return response;
+  }
+
+  async create(req){
+    const {id_topico} =  req.params
+    if(!id_topico){
+      throw new RequiredField("Tópico obrigatório")
+    }
+
+    const verifyTopic = await this.repository.findByTopicId(id_topico)
+    if(!verifyTopic || verifyTopic.length == 0){
+      throw new NotFound('Topico inexistente')
+    }
+
+    const {id_usuario, mensagem} = req.body 
+    if(!id_usuario){
+      throw new RequiredField("Id do usuario obrigatório")
+    }
+
+    if(!mensagem){
+      throw new RequiredField('mensagem obrigatório')
+    }
+
+    const verifyUser = await this.usuarioRepository.findById(id_usuario)
+
+    if(!verifyUser|| verifyUser.length == 0){
+      throw new NotFound("usuario não encontrado")
+    }
+    const response = await this.repository.create(id_topico,id_usuario,mensagem);
+
+    if(!response){
+      throw new ResponseError()
+    }
+  return response;
   }
 }
 
