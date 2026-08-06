@@ -9,7 +9,7 @@ import WebsocketRoutes from "./features/ws/ws.routes.js";
 import MensagensRoutes from './features/mensagens/mensagens.routes.js'
 
 const app = fastify({
-  logger: true,
+  logger: false,
 });
 
 app.register(cors, {

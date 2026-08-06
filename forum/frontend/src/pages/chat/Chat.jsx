@@ -6,14 +6,27 @@ import BodyChat from "../../components/Chat/bodyChat/BodyChat";
 import FormChat from "../../components/Chat/formChat/FormChat";
 
 import { useParams } from "react-router-dom";
+import { useContext } from "react";
+import { AuthContext } from "../../contexts/auth/auth";
+import { WebSocketContext } from "../../contexts/websocket/websocket";
 
 const Chat = () => {
   const { hash } = useParams();
+  
+  const [topicInfos, setTopicInfos] = React.useState(null);
+  const [user, setUser] = React.useState(null)
+  const  {userInfos} = useContext(AuthContext)
+  const {teste} = useContext(WebSocketContext)
+  const [mensagem, setMensagem] = React.useState(null)
+  const [historico, setHistorico] = React.useState(null)
 
   React.useEffect(() => {
     fetchTopico();
   }, []);
-  const [topicInfos, setTopicInfos] = React.useState(null);
+  
+  React.useEffect(()=>{
+    fetchHistorio()
+  },[topicInfos])
 
   const fetchTopico = async () => {
     const response = await axios.get(
@@ -22,6 +35,21 @@ const Chat = () => {
     setTopicInfos(response);
     console.log(response);
   };
+
+  const fetchHistorio = async() =>{
+      if(!topicInfos) return
+      const response = await axios.get(`http://localhost:3000/mensagens/topico/${topicInfos.data.id_topico}`)
+      if(!response) return
+      setHistorico(response)
+      // console.log(`http://localhost:3000/mensagens/topico/${topicInfos.data.id_topico}`);
+      
+      // console.log(response, 'ese é o response');
+      
+  }
+
+  const submitMessage = async() =>{
+
+  }
   return (
     <div>
       {!topicInfos ? (
@@ -41,6 +69,10 @@ const Chat = () => {
       <button onClick={() => console.log(topicInfos)}>
         verificar infos sobre o topico escolhido
       </button>
+      <button onClick={teste}>
+        verificar infos sobre o topico escolhido
+      </button>
+      
     </div>
   );
 };

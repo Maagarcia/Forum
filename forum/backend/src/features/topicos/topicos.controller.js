@@ -13,6 +13,7 @@ class Controller {
   }
 
   async create(req, res) {
+    
     const hash = crypto.randomBytes(3).toString("hex");
 
     const { id_usuario, nome, descricao } = req.body;
@@ -30,7 +31,7 @@ class Controller {
       nome,
       descricao,
       hash,
-    });
+    });    
     return res.send(response);
   }
 

@@ -6,8 +6,19 @@ import ContainerTopicos from "../../components/Topicos/containerTopicos/Containe
 import { useRef } from "react";
 import FormTopicos from "../../components/Topicos/formTopicos/formTopicos.jsx";
 
+import { useNavigate } from "react-router-dom";
+import { useContext } from "react";
+import { AuthContext } from "../../contexts/auth/auth.jsx";
+import { WebSocketContext } from "../../contexts/websocket/websocket.jsx";
+
+
 const Dashboard = () => {
-  const [dados, setDados] = React.useState(null);
+
+  const {userInfos, fetchUsuario} = useContext(AuthContext)
+
+  const navigate =  useNavigate()
+
+  const {wsRef,topicos, setTopicos, log, online} = useContext(WebSocketContext)
 
   const [form, setForm] = React.useState({
     id_usuario:'',
@@ -15,31 +26,27 @@ const Dashboard = () => {
     descricao:''
   })
   React.useEffect(() => {
-    fetchUsuario()
     fetchTopicos();
+    fetchUsuario()
   }, []);
 
   React.useEffect(()=>{
-    openSocket()
-  },[dados])
+    if(!userInfos) return
+    setFormInsertIdUsuario() 
+  },[userInfos])
 
-  const [topicos, setTopicos] = React.useState([]);
+  // React.useEffect(()=>{
+  //   if(!userInfos.data) return
+  //   setForm({...form, id_usuario:userInfos.data[0].id_usuario})
+  // },[userInfos])
 
-  const wsRef = useRef(null)
+  // const [topicos, setTopicos] = React.useState([]);
 
-  const fetchUsuario = async () => {
-    const response = await axios.get("http://localhost:3000/usuarios/me", {
-      withCredentials: true,
-    });
-    setDados(response);
-    
-    return
-    
-  };
+  // const wsRef = useRef(null)
   
   const submitTopico = async() => {
-    console.log(form);
-    
+    // console.log(form);
+    // console.log(userInfos.data[0].id_usuario);
     if(!form.nome|| form.nome == ""){
       alert("nome é necessário")
       return
@@ -48,69 +55,46 @@ const Dashboard = () => {
     
     const response = await axios.post(`http://localhost:3000/topicos`,form)
 
+    // console.log(response);
+    
     if(!response){
       console.log('erro na publicação de novo tópico');
       
     }
     setForm({
+      ...form,
       nome:'',
       descricao:''
     })
   }
-  
-  // const cronologicalOrden=async()=>{
-    //   await fetchUsuario().then(()=>openSocket())
-    
-    // }
-    
+
+    const setFormInsertIdUsuario =async()=>{
+      setForm({...form, id_usuario: userInfos.data[0].id_usuario})
+    }
     const fetchTopicos = async () => {
       const response = await axios.get("http://localhost:3000/topicos");
-      // console.log(dados.data.data[0].id_usuario);
-      setTopicos(response.data.data);
+      setTopicos(response.data.data)
+      
     };
-    
-    const openSocket = async()=>{
-      if(!dados)return
-      setForm({...form, id_usuario:dados.data.data[0].id_usuario})
-      console.log('inicando a abertura do tunel');
-      const ws = new WebSocket(`ws://localhost:3000/${dados.data.data[0].id_usuario}`)
-    wsRef.current = ws
-
-    ws.onopen=()=>{
-      console.log('conexao aberta');
       
-    }
-    ws.onmessage=async(event)=>{
-      console.log(JSON.parse(event.data))
-      
-      const{type, payload} = JSON.parse(event.data)
-      if(type == 'novo-topico'){
-        setTopicos(prev => [payload[0],...prev])
-      };
-      
-    }
-
-    ws.onclose=()=>{
-      console.log('conexãp fechada');
-      
-    }
-  }
-
-  
   return (
     <div>
       <div className={styles.page}>
         <div className={styles.container}>
           <h1>Bem vindo</h1>
+          {/* <p>{userInfos.data[0].id_usuario}</p> */}
+                <button onClick={()=>console.log(userInfos)
+      }>mostrar infos do usuario</button>
 
-          <button onClick={() => console.log(form)}>mostrar dados</button>
-          <div>
+          <button onClick={()=>console.log(topicos)}>mostrar dados</button>
+    <div>
+          
           <FormTopicos 
           setForm={setForm}
           form={form}
           submitTopico={submitTopico}
           />
-            <ContainerTopicos topicos={topicos} />
+            <ContainerTopicos topicos={topicos} online={online} />
           </div>
         </div>
       </div>

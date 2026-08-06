@@ -1,6 +1,6 @@
 import { configDotenv } from "dotenv";
 configDotenv()
-const setAuthCookie = (res, token)=>{
+export const setAuthCookie = (res, token)=>{
     const isProduction = process.env.NODE_ENV === "production";
     res.setCookie("session", token, {
     httpOnly: true, // Inacessível via JavaScript
@@ -9,7 +9,18 @@ const setAuthCookie = (res, token)=>{
     path: "/", // Disponível em toda a aplicação
     maxAge: 60 * 60 * 24, // 24 horas em segundos
   });
-// res.send("shdhashda")
 }
 
-export default setAuthCookie
+export const clearAuthCookie = (res)=>{
+  console.log('entrando na função de limpar cookie');
+  const isProduction = process.env.NODE_ENV === "production";
+  res.clearCookie("session",{
+    path: '/',
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? "none": "lax", // HTTPS apenas em produção
+    //maxAge: 60 * 60 * 24, // 24 horas em segundo
+  })
+}
+
+

@@ -14,7 +14,7 @@ export default async function TopicosRoutes(app) {
         return controller.listar(req, res)
     })
 
-    app.post('/', async (req,res)=>{
+    app.post('/', async (req,res)=>{     
     return controller.create(req,res)
     })
 
