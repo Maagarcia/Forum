@@ -22,4 +22,8 @@ export default async function UsuarioRoutes(app) {
     app.get('/me', async (req,res)=>{
     return controller.me(req,res)
     })
+    
+    app.get('/logout', async (req,res)=>{
+    return controller.logout(req,res)
+    })
 }

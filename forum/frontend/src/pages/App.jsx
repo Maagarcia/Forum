@@ -3,14 +3,29 @@ import styles from "./App.module.css";
 import FormLogin from "../components/FormLogin";
 import axios from 'axios'
 import { useNavigate } from "react-router-dom";
+
+import { useContext } from "react";
+import { AuthContext } from "../contexts/auth/auth";
+import { WebSocketContext } from "../contexts/websocket/websocket";
+
+
 const App = () => {
 
   const navigate = useNavigate()
+
+  const {userInfos, logout} = useContext(AuthContext)
+
+  const {closeSocket} = useContext(WebSocketContext)
 
   const [login, setLogin] = React.useState({
     email:'',
     senha:''
   })
+
+  React.useEffect(()=>{
+    logout()
+    closeSocket()
+  },[])
 
   const fetchLogin = async(e)=>{
     console.log(login);
@@ -35,6 +50,9 @@ const App = () => {
   return (
     <div className={styles.container}>
       <h1>campo chan</h1>
+
+      <button onClick={()=>console.log(userInfos)
+      }>mostrar infos do usuario</button>
       <FormLogin
         fetchLogin={fetchLogin}
         login={login}

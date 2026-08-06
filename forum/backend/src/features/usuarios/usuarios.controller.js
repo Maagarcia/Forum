@@ -1,23 +1,10 @@
 import { AppError } from '../../errors/AppError.js'
-import setAuthCookie from '../../auth/cookies.js'
+import {setAuthCookie, clearAuthCookie} from '../../auth/cookies.js'
 import { createToken,verifyToken } from '../../auth/token.js'
 import { NotFound } from './usuarios.errors.js';
 
 const clients = new Map()
     const { JWT_SECRET } = process.env;
-
-//     const setAuthCookie = (res, token)=>{
-//     console.log('teste');
-    
-//     const isProduction = process.env.NODE_ENV === "production";
-//     res.setCookie("session", token, {
-//     httpOnly: true, // Inacessível via JavaScript
-//     secure: isProduction,
-//     sameSite: isProduction ? "none": "lax", // HTTPS apenas em produção
-//     path: "/", // Disponível em toda a aplicação
-//     maxAge: 60 * 60 * 24, // 24 horas em segundos
-//   })};
-
 
 class UsuariosController {
     constructor(service) {
@@ -56,8 +43,17 @@ class UsuariosController {
         if(!response){
             throw new NotFound("usuario nao encontrado")
         }
+        console.log('autentificação do usuario', response);
         
-        return res.send({status: "OK", data: response})
+        
+        return res.send(response)
+    }
+
+    async logout(req, res){
+        console.log('tentando limpar o cookie');
+        await clearAuthCookie(res)
+
+        return res.send({status:"ok"})
     }
 }
 
