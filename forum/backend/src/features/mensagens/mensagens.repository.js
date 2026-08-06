@@ -11,6 +11,13 @@ class MensagensRepository {
   `,[id_topico]);
   return response.rows
   }
+
+  async create(id_topico,id_usuario,mensagem){
+  const response = await database.query(`
+    INSERT INTO mensagens (id_topico, id_usuario, mensagem) VALUES ($1, $2, $3) returning *
+  `,[id_topico,id_usuario,mensagem]);
+  return response.rows
+  }
 }
 
 export default MensagensRepository

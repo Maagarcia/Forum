@@ -20,7 +20,7 @@ class UsuariosRepository {
   }
 
   async findById(id){
-    console.log("procurando o caba pelo Id do usuario");
+    // console.log("procurando o caba pelo Id do usuario");
     
     const response = await database.query(`
       SELECT * FROM usuarios WHERE id_usuario = $1`

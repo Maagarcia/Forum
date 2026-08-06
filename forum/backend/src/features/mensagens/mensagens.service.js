@@ -1,8 +1,12 @@
 import { NotFound, RequiredField, ResponseError } from "./mensagens.error.js";
 
+import { notificarTodos } from "../ws/ws.notificacoes.js";
+
 class MensagensService {
-  constructor(repository, usuarioRepository) {
+  constructor(repository, usuarioRepository, Repository) {
     this.repository = repository;
+    this.usuarioRepository = usuarioRepository
+    this.topicoRepository = Repository
   }
 
   async listar() {
@@ -29,7 +33,7 @@ class MensagensService {
       throw new RequiredField("Tópico obrigatório")
     }
 
-    const verifyTopic = await this.repository.findByTopicId(id_topico)
+    const verifyTopic = await this.topicoRepository.findById(id_topico)
     if(!verifyTopic || verifyTopic.length == 0){
       throw new NotFound('Topico inexistente')
     }
@@ -53,6 +57,8 @@ class MensagensService {
     if(!response){
       throw new ResponseError()
     }
+
+    notificarTodos({type:"nova-mensagem", payload: response})
   return response;
   }
 }

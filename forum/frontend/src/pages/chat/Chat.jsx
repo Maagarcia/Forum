@@ -43,7 +43,7 @@ const Chat = () => {
       `http://localhost:3000/mensagens/topico/${topicInfos.data.id_topico}`,
     );
     if (!response) return;
-    setMensagens(response);
+    // setMensagens(response);
     // console.log(`http://localhost:3000/mensagens/topico/${topicInfos.data.id_topico}`);
 
     // console.log(response, 'ese é o response');
@@ -61,7 +61,7 @@ const Chat = () => {
       ) : (
         <>
           <HeaderChat topicInfos={topicInfos} />
-          <BodyChat />
+          <BodyChat mensagens={mensagens} />
           <FormChat submitMessage={submitMessage} mensagemForm={mensagemForm} />
         </>
       )}

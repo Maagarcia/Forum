@@ -4,7 +4,14 @@
 GET {{url}}/
 
 ###
-GET {{url}}/topico/39
+GET {{url}}/topico/96
 
 ###
-POST {{url}}/mensagem/
+POST {{url}}/mensagem/96
+Content-Type: application/json
+
+{
+    "id_usuario":1,
+    "mensagem":"teste"
+
+}

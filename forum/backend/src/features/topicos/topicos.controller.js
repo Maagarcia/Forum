@@ -43,6 +43,11 @@ class Controller {
     const response = await this.service.findByHash(hash);
     return response;
   }
+
+  async findById(req, res){
+  const response = await this.service.findById(req, res);
+  return response;
+  }
 }
 
 export default Controller;

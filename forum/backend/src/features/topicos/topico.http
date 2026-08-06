@@ -15,3 +15,6 @@ Content-Type: application/json
 
 ###
 GET {{url}}/hash/950fce
+
+###
+GET {{url}}/96
