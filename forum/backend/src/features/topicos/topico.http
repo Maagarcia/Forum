@@ -18,3 +18,9 @@ GET {{url}}/hash/950fce
 
 ###
 GET {{url}}/96
+
+###
+GET {{url}}/join/1/96
+
+###
+GET {{url}}/out/1/96

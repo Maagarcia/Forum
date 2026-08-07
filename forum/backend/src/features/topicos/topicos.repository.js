@@ -50,7 +50,7 @@ INNER JOIN usuarios u ON u.id_usuario = t.id_usuario;
   `,
       [id_topico],
     );
-    return response.rows;
+    return response.rows[0];
   }
 }
 

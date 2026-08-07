@@ -1,7 +1,8 @@
 import { AppError } from "../../errors/AppError.js";
 import { NotFound, RequiredField } from "./topicos.error.js";
+import clients from "../ws/clients.js";
 
-import { notificarTodos } from "../ws/ws.notificacoes.js";
+import { notificarTodos, notificarTopico } from "../ws/ws.notificacoes.js";
 
 class Service {
   constructor(repository, usuarioRepository) {
@@ -47,8 +48,10 @@ class Service {
 
   async findById(req) {
     const { id_topico } = req.params;
-    if(!id_topico || isNaN(id_topico)){
-        throw new RequiredField("Id do tópico não é um numero ou não foi especificado")
+    if (!id_topico || isNaN(id_topico)) {
+      throw new RequiredField(
+        "Id do tópico não é um numero ou não foi especificado",
+      );
     }
     const response = await this.repository.findById(id_topico);
     return response;

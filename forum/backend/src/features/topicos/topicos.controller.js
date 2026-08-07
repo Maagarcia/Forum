@@ -13,7 +13,6 @@ class Controller {
   }
 
   async create(req, res) {
-    
     const hash = crypto.randomBytes(3).toString("hex");
 
     const { id_usuario, nome, descricao } = req.body;
@@ -31,23 +30,24 @@ class Controller {
       nome,
       descricao,
       hash,
-    });    
+    });
     return res.send(response);
   }
 
   async findByHash(req) {
     const { hash } = req.params;
-    if(!hash){
-        throw RequiredField("Hash não fornecida")
+    if (!hash) {
+      throw RequiredField("Hash não fornecida");
     }
     const response = await this.service.findByHash(hash);
     return response;
   }
 
-  async findById(req, res){
-  const response = await this.service.findById(req, res);
-  return response;
+  async findById(req, res) {
+    const response = await this.service.findById(req, res);
+    return response;
   }
+
 }
 
 export default Controller;

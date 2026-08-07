@@ -13,13 +13,26 @@ import { WebSocketContext } from "../../contexts/websocket/websocket";
 const Chat = () => {
   const { hash } = useParams();
 
-  const { mensagens, setMensagens } = useContext(WebSocketContext);
-
-  const [topicInfos, setTopicInfos] = React.useState(null);
+  
   const [user, setUser] = React.useState(null);
   const { userInfos } = useContext(AuthContext);
   const [mensagemForm, setMensagemForm] = React.useState(null);
   // const [historico, setHistorico] = React.useState(null)
+  
+  const { mensagens, setMensagens, wsRef } = useContext(WebSocketContext);
+  const [topicInfos, setTopicInfos] = React.useState(null);
+  React.useEffect(()=>{
+    if(!topicInfos || wsRef.current.readyState !== WebSocket.OPEN) return
+    console.log('entrando no topico, agora notificando');
+    
+    wsRef.current.send(JSON.stringify({type: "usuario-entrou-topico", payload: {id_topico: topicInfos.data.id_topico}}))
+    
+    return ()=>{
+      if(!topicInfos || wsRef.current.readyState !== WebSocket.OPEN) return
+      wsRef.current.send(JSON.stringify({type: "usuario-saiu-topico", payload: {id_topico: topicInfos.data.id_topico}}))
+
+    }
+  },[topicInfos])
 
   React.useEffect(() => {
     fetchTopico();

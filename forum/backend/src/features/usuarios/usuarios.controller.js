@@ -43,7 +43,7 @@ class UsuariosController {
         if(!response){
             throw new NotFound("usuario nao encontrado")
         }
-        console.log('autentificação do usuario', response);
+        // console.log('autentificação do usuario', response);
         
         
         return res.send(response)

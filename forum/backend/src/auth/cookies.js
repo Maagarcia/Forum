@@ -12,7 +12,7 @@ export const setAuthCookie = (res, token)=>{
 }
 
 export const clearAuthCookie = (res)=>{
-  console.log('entrando na função de limpar cookie');
+  // console.log('entrando na função de limpar cookie');
   const isProduction = process.env.NODE_ENV === "production";
   res.clearCookie("session",{
     path: '/',

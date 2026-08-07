@@ -14,6 +14,8 @@ export const WebSocketProvider = ({ children }) => {
 
   const [online, setOnline] = React.useState([]);
 
+  const [join, setJoin] = React.useState([])
+
   const wsRef = useRef(null);
 
   const log = () => {
@@ -55,6 +57,9 @@ export const WebSocketProvider = ({ children }) => {
           break;
         case "usuario-online":
           setOnline(payload.ids);
+
+        case 'usuario-entrou-topico':
+          setJoin((p)=> [payload,...p])
       }
     };
 
