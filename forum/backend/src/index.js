@@ -51,6 +51,7 @@ app.register(cookie);
 
 const start = async () => {
   try {
+    console.log(process.env.DB_PASSWORD)
     await app.listen({ port: 3000 });
   } catch (err) {
     app.log.error(err);
