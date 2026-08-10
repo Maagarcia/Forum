@@ -49,10 +49,14 @@ app.register(TopicosRoures, {prefix:'/topicos'})
 
 app.register(cookie);
 
+
+const port = process.env.BACKEND_PORT
 const start = async () => {
   try {
-    console.log(process.env.DB_PASSWORD)
-    await app.listen({ port: 3000 });
+    await app.listen(port, '0.0.0.0',()=>{
+      console.log(port)
+
+    });
   } catch (err) {
     app.log.error(err);
     process.exit(1);
