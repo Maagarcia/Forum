@@ -10,7 +10,7 @@ import MensagensRoutes from './features/mensagens/mensagens.routes.js'
 import dotenv from 'dotenv'
 
 dotenv.config()
-const port = process.env.BACKEND_PORT
+const port = process.env.BACKEND_PORT || 3001
 console.log(port)
 
 const app = fastify({
@@ -59,7 +59,10 @@ app.register(cookie);
 
 const start = async () => {
   try {
-    await app.listen({port});
+    await app.listen(port,()=>{
+      console.log('Servidor aberto na porta: ', port);
+      
+    });
   } catch (err) {
     app.log.error(err);
     process.exit(1);
