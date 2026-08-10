@@ -10,7 +10,6 @@ import MensagensRoutes from './features/mensagens/mensagens.routes.js'
 import dotenv from 'dotenv'
 
 dotenv.config()
-const port = process.env.BACKEND_PORT || 3001
 console.log(port)
 
 const app = fastify({
@@ -38,7 +37,7 @@ app.setErrorHandler((error, request, reply) => {
   }
 
   console.error("🔥 ERRO INTERNO:", error);
-
+  
   return reply.status(500).send({
     status: "error",
     message: "Internal Server Error",
@@ -56,10 +55,11 @@ app.register(TopicosRoures, {prefix:'/topicos'})
 
 app.register(cookie);
 
+const port = process.env.BACKEND_PORT || 3001
 
 const start = async () => {
   try {
-    await app.listen({port: port},()=>{
+    await app.listen({port: port, host:'0.0.0.0'},()=>{
       console.log('Servidor aberto na porta: ', port);
       
     });
