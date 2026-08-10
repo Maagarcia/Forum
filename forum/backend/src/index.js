@@ -7,9 +7,14 @@ import { AppError } from "./errors/AppError.js";
 import websocket from '@fastify/websocket'
 import WebsocketRoutes from "./features/ws/ws.routes.js";
 import MensagensRoutes from './features/mensagens/mensagens.routes.js'
+import dotenv from 'dotenv'
+
+dotenv.config()
+const port = process.env.BACKEND_PORT
+console.log(port)
 
 const app = fastify({
-  logger: false,
+  logger: true,
 });
 
 app.register(cors, {
@@ -40,6 +45,7 @@ app.setErrorHandler((error, request, reply) => {
   });
 });
 
+
 await app.register(websocket)
 
 app.register(WebsocketRoutes)
@@ -47,16 +53,13 @@ app.register(MensagensRoutes,{prefix:'/mensagens'})
 app.register(UsuariosRoutes,{prefix: '/usuarios'});
 app.register(TopicosRoures, {prefix:'/topicos'})
 
+
 app.register(cookie);
 
 
-const port = process.env.BACKEND_PORT
 const start = async () => {
   try {
-    await app.listen(port, '0.0.0.0',()=>{
-      console.log(port)
-
-    });
+    await app.listen({port});
   } catch (err) {
     app.log.error(err);
     process.exit(1);
