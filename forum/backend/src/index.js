@@ -10,7 +10,7 @@ import MensagensRoutes from './features/mensagens/mensagens.routes.js'
 import dotenv from 'dotenv'
 
 dotenv.config()
-console.log(port)
+// console.log(port)
 
 const app = fastify({
   logger: true,
