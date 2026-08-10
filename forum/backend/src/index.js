@@ -59,7 +59,7 @@ app.register(cookie);
 
 const start = async () => {
   try {
-    await app.listen(port,()=>{
+    await app.listen({port: port},()=>{
       console.log('Servidor aberto na porta: ', port);
       
     });
