@@ -10,11 +10,12 @@ const { Pool } = pgk
 class database {
     constructor() {
         this.Pool = new Pool({
-            host: process.env.DB_HOST,
-            database:  process.env.DB_NAME,
-            port: process.env.DB_PORT,
-            user:  process.env.DB_USER,
-            password: process.env.DB_PASSWORD,
+            // host: process.env.DB_HOST,
+            // database:  process.env.DB_NAME,
+            // port: process.env.DB_PORT,
+            // user:  process.env.DB_USER,
+            // password: process.env.DB_PASSWORD,
+            connectionString: process.env.CONNECTION_STRING
         })
     }
 
