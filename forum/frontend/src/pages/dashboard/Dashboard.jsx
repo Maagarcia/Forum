@@ -53,6 +53,7 @@ const Dashboard = () => {
     }
     console.log("submitando forms");
     
+    // const response = await axios.post(`http://localhost:3000/topicos`,form)
     const response = await axios.post(`http://localhost:3000/topicos`,form)
 
     // console.log(response);

@@ -8,13 +8,18 @@ import axios from "axios";
 export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-  
+
+      const url = import.meta.env.VITE_URL
+
     const [userInfos, setUserInfos] = React.useState(null)
 
     const [carregando, setCarregando] = React.useState(true)
   const fetchUsuario = async () => {
     try {
-      const response = await axios.get("http://localhost:3000/usuarios/me", {
+      // const response = await axios.get("http://localhost:3000/usuarios/me", {
+      //   withCredentials: true,
+      // });
+      const response = await axios.get(`${url}/usuarios/me`, {
         withCredentials: true,
       });
     if(!response){

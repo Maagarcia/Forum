@@ -3,3 +3,6 @@
 
 ###
 GET {{url}}/usuarios
+
+###
+GET https://forum-s7cg.onrender.com/usuarios

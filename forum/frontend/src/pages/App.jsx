@@ -11,6 +11,8 @@ import { WebSocketContext } from "../contexts/websocket/websocket";
 
 const App = () => {
 
+  const url = import.meta.env.VITE_URL
+
   const navigate = useNavigate()
 
   const {userInfos, logout} = useContext(AuthContext)
@@ -22,6 +24,8 @@ const App = () => {
     senha:''
   })
 
+
+
   React.useEffect(()=>{
     logout()
     closeSocket()
@@ -30,7 +34,7 @@ const App = () => {
   const fetchLogin = async(e)=>{
     console.log(login);
     try {
-      const response = await axios.post('http://localhost:3000/usuarios/login',login,
+      const response = await axios.post(`${url}/usuarios/login`,login,
         {
           withCredentials:true
         }
@@ -39,7 +43,7 @@ const App = () => {
         throw new Error()
       }
       else{
-        navigate('/dashboard')
+        // navigate('/dashboard')
       }
       console.log(response) 
     } catch (error) {
@@ -50,7 +54,7 @@ const App = () => {
   return (
     <div className={styles.container}>
       <h1>campo chan</h1>
-
+      <p>{url}</p>
       <button onClick={()=>console.log(userInfos)
       }>mostrar infos do usuario</button>
       <FormLogin
